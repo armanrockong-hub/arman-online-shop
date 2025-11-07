@@ -1,0 +1,24 @@
+
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Payment Result</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <div style="max-width:800px;margin:40px auto;padding:20px;background:#fff;border-radius:8px;border:1px solid #eee;text-align:center;color:#111;">
+    <h2 id="resultTitle">Processing...</h2>
+    <p id="resultMsg"></p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;padding:10px 14px;background:#caa32a;color:#fff;border-radius:6px;text-decoration:none;">Back to Shop</a>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const status = params.get('status');
+    const orderId = params.get('orderId');
+    const title = document.getElementById('resultTitle');
+    const msg = document.getElementById('resultMsg');
+    if(status === 'paid'){
+      title.textContent = 'ধন্যবাদ!';
+      msg.textContent = 'ধন্যবাদ, Arman Online Store থেকে কেনাকাটা করার জন্য! আপনার অর্ডার আইডি: ' + orderId;
+    } else {
+      title.textContent = 'পেমেন্ট ব্যর্থ';
+      msg.textContent = 'দুঃখিত, পেমেন্ট সম্পন্ন হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+    }
+  </script>
+</body></html>

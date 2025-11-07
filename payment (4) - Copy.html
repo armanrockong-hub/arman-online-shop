@@ -1,0 +1,32 @@
+
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>aamarPay - Test</title><link rel="stylesheet" href="styles.css"></head>
+<body style="padding:2rem;background:#fff;color:#111;">
+  <div style="max-width:600px;margin:0 auto;border:1px solid #eee;padding:16px;border-radius:8px;">
+    <h2>aamarPay (Test Mode)</h2>
+    <p>This is a simulated payment gateway for testing. Click the button below to simulate a successful payment.</p>
+    <div style="margin-top:12px;">
+      <button id="successBtn" style="background:#caa32a;color:#fff;padding:10px 12px;border:none;border-radius:6px;cursor:pointer;">Simulate Payment Success</button>
+      <button id="failBtn" style="margin-left:8px;padding:10px 12px;border-radius:6px;border:1px solid #ddd;cursor:pointer;">Simulate Failure</button>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const orderId = params.get('orderId');
+    document.getElementById('successBtn').addEventListener('click', ()=> {
+      // mark order as paid in localStorage and redirect to success page
+      const ORDERS_KEY = 'arman_orders_v1';
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+      const ord = orders.find(o=>o.id===orderId);
+      if(ord){ ord.status = 'paid'; localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); }
+      const qs = new URLSearchParams({orderId, status: 'paid'});
+      location.href = 'success.html?' + qs.toString();
+    });
+    document.getElementById('failBtn').addEventListener('click', ()=> {
+      const qs = new URLSearchParams({orderId, status: 'failed'});
+      location.href = 'success.html?' + qs.toString();
+    });
+  </script>
+</body>
+</html>

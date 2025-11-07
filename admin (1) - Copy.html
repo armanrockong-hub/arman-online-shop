@@ -1,0 +1,29 @@
+
+<!doctype html>
+<html lang="bn">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Arman Admin — Wallets & COD</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+  <div class="wrap">
+    <header><h1>Arman Admin Panel</h1></header>
+    <div class="card">
+      <h3>Set Mobile Wallet / Bank Accounts</h3>
+      <label>bKash Number (Personal/Agent/Merchant): <input id="accBkash" placeholder="+8801..."></label>
+      <label>Nagad Number: <input id="accNagad" placeholder="+8801..."></label>
+      <label>Rocket (DBBL) Number: <input id="accRocket" placeholder="+8801..."></label>
+      <div style="margin-top:8px;"><button id="saveAcc">Save Accounts</button></div>
+      <p style="margin-top:8px;color:#666;">এখানে দেওয়া নম্বরগুলো localStorage এ সংরক্ষিত থাকবে — সার্ভারে পাঠানো হবে না।</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending Wallet Payments (<span id="pendingCount">0</span>)</h3>
+      <table id="paymentsTable"><thead><tr><th>ID</th><th>Method</th><th>TXN</th><th>Phone</th><th>Order</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="card">
+      <h3>Cash-on-Delivery Orders (<span id="codCount">0</span>)</h3>
+      <table id="codTable"><thead><tr><th>ID</th><th>Product</th><th>Name</th><th>Phone</th><th>Address</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <script src="admin-wallets.js"></script>
+</body>
+</html>

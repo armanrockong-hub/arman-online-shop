@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arman Online Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/arman-logo.png" alt="Arman logo" class="logo" />
+      <div class="titles"><h1>Arman Online Store</h1><p class="tagline">প্রিমিয়াম পণ্য • দ্রুত ডেলিভারি</p></div>
+    </div>
+    <nav><a href="/admin.html">Admin</a></nav>
+  </header>
+
+  <main class="container">
+    <section id="productsSection">
+      <h2>পণ্য</h2>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="orderSection" style="display:none">
+      <h3>অর্ডার ফর্ম</h3>
+      <div id="orderInfo"></div>
+      <label>নাম: <input id="custName" /></label><br/>
+      <label>মোবাইল: <input id="custPhone" /></label><br/>
+      <label>বিভাগ/জেলা/উপজেলা/ইউনিয়ন:</label>
+      <div id="addressContainer"></div>
+      <label>গ্রাম/রাস্তা/বাড়ি: <input id="custVillage" /></label><br/>
+      <label>কাস্টম ইমেজ (ঐচ্ছিক): <input type="file" id="custImage" accept="image/*" /></label><br/>
+      <label>পেমেন্ট পদ্ধতি:
+        <select id="paymentMethod"><option value="cod">Cash on Delivery</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option></select>
+      </label><br/>
+      <button id="placeOrder">অর্ডার পাঠান</button>
+    </section>
+
+    <section id="thanks" style="display:none">
+      <h3 id="thanksTitle"></h3>
+      <p id="thanksMsg"></p>
+      <a href="/">Shop more</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© Arman Online Store</p></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

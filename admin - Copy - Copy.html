@@ -1,0 +1,41 @@
+
+<!doctype html>
+<html lang="bn">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Arman Admin</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+  <div class="wrap">
+    <header><h1>Arman Admin Panel</h1></header>
+    <div id="loginBox" class="card">
+      <h3>Login</h3>
+      <label>Username: <input id="adminUser" value="admin"/></label><br/>
+      <label>Password: <input id="adminPass" type="password" value="1234"/></label><br/>
+      <button id="loginBtn">Login</button>
+    </div>
+
+    <div id="panel" class="hidden">
+      <div class="top">
+        <div><strong>Welcome, Admin</strong></div>
+        <button id="logoutBtn">Logout</button>
+      </div>
+
+      <section class="card">
+        <h3>Orders (<span id="orderCount">0</span>)</h3>
+        <table id="ordersTable"><thead><tr><th>ID</th><th>Product</th><th>Buyer</th><th>Phone</th><th>Status</th><th>Date</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="card">
+        <h3>Products</h3>
+        <table id="prodTable"><thead><tr><th>ID</th><th>Title</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody></tbody></table>
+        <h4>Add / Update Product</h4>
+        <label>Id: <input id="pId" placeholder="p4"></label>
+        <label>Title: <input id="pTitle" placeholder="নাম"></label>
+        <label>Price: <input id="pPrice" placeholder="1000"></label>
+        <label>Stock: <input id="pStock" placeholder="10"></label>
+        <label>Image URL: <input id="pImg" placeholder="https://..."></label>
+        <div style="margin-top:8px;"><button id="addProd">Add / Update</button></div>
+      </section>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arman Online Store — With Images</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="arman-logo.png" alt="Arman logo" class="logo" />
+      <div class="titles">
+        <h1>Arman Online Store</h1>
+        <p class="tagline">প্রিমিয়াম পণ্য • দ্রুত ডেলিভারি</p>
+      </div>
+    </div>
+    <nav class="actions">
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>পণ্যসমূহ</h2>
+      <p>প্রোডাক্টের ছবি দেখুন — কাস্টম অর্ডারের জন্য ছবি আপলোড করতে পারেন।</p>
+    </section>
+
+    <section class="products" id="products">
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section id="orderSection" style="display:none;">
+      <h3>অর্ডার করুন</h3>
+      <div id="orderInfo"></div>
+      <label>আপনি যদি কাস্টম ইমেজ/ডিজাইন যোগ করতে চান, এখানে আপলোড করুন:<br/>
+        <input type="file" id="custImage" accept="image/*" />
+      </label><br/>
+      <label>নাম: <input id="custName" /></label><br/>
+      <label>ফোন: <input id="custPhone" /></label><br/>
+      <label>ঠিকানা: <input id="custAddress" placeholder="গ্রাম/রাস্তা/বাড়ি"/></label><br/>
+      <button id="placeOrderBtn">Place Order (simulate)</button>
+    </section>
+
+    <section class="note">
+      <p>আপনি অ্যাডমিন প্যানেলে প্রোডাক্ট ইমেজ আপলোড করতে পারবেন; কাস্টমারের আপলোডকৃত ইমেজ অর্ডারের সাথে অ্যাডমিন পেইজে দেখাবে।</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Arman Online Store</p>
+  </footer>
+
+  <script src="images-site.js"></script>
+</body>
+</html>
